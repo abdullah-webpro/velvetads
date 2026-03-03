@@ -11,17 +11,31 @@ const ACCOUNT_TYPES = [
 
 const STEPS = ["Account Type", "Your Details", "Security"];
 
+interface FormState {
+  type: string;
+  email: string;
+  username: string;
+  dob: string;
+  phone: string;
+  city: string;
+  country: string;
+  password: string;
+  confirm: string;
+  agreeAge: boolean;
+  agreeTerms: boolean;
+}
+
 export default function RegisterPage() {
   const router = useRouter();
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
-  const [form, setForm] = useState({
+  const [form, setForm] = useState<FormState>({
     type: "advertiser", email: "", username: "", dob: "",
     phone: "", city: "", country: "", password: "", confirm: "",
     agreeAge: false, agreeTerms: false,
   });
 
-  const set = (k: string, v: string | boolean) => setForm(f => ({...f, [k]: v}));
+  const set = (k: keyof FormState, v: string | boolean) => setForm(f => ({...f, [k]: v}));
 
   const handleNext = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -46,7 +60,7 @@ export default function RegisterPage() {
   return (
     <div className="min-h-screen flex items-center justify-center px-4 py-12 relative overflow-hidden"
       style={{ background:"var(--bg)" }}>
-      {/* Video background — clear and visible */}
+      {/* Video background */}
       <div className="video-bg-container">
         <video autoPlay muted loop playsInline
           style={{opacity:0.55, filter:"brightness(0.92) saturate(1.15) contrast(1.05)"}}
@@ -68,7 +82,6 @@ export default function RegisterPage() {
         <div className="video-bg-overlay" />
       </div>
 
-      {/* BG */}
       <div className="absolute -top-40 right-0 w-[600px] h-[600px] rounded-full pointer-events-none opacity-[0.04]"
         style={{ background: "radial-gradient(circle, #c4002f 0%, transparent 70%)", filter: "blur(80px)" }} />
 
@@ -95,7 +108,8 @@ export default function RegisterPage() {
         {/* Step indicator */}
         <div className="flex items-center mb-8 relative">
           <div className="absolute top-4 left-4 right-4 h-px" style={{ background: "rgba(255,255,255,0.11)" }} />
-          <div className="absolute top-4 left-4 h-px transition-all duration-500" style={{ background: "linear-gradient(90deg, var(--brand), var(--gold))", width: `${((step - 1) / 2) * 100}%`, right: "auto", maxWidth: "calc(100% - 2rem)" }} />
+          <div className="absolute top-4 left-4 h-px transition-all duration-500"
+            style={{ background: "linear-gradient(90deg, var(--brand), var(--gold))", width: `${((step - 1) / 2) * 100}%`, right: "auto", maxWidth: "calc(100% - 2rem)" }} />
           {STEPS.map((s, i) => (
             <div key={s} className="flex-1 flex flex-col items-center relative z-10">
               <div className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold transition-all duration-300"
@@ -250,14 +264,16 @@ export default function RegisterPage() {
                   )}
                 </div>
                 <div className="space-y-3 pt-1">
-                  {[
-                    { k: "agreeAge", text: "I confirm I am at least 18 years of age *" },
-                    { k: "agreeTerms", text: <>I agree to the <Link href="/terms" className="underline" style={{color:"var(--brand)"}}>Terms of Service</Link> and <Link href="/privacy" className="underline" style={{color:"var(--brand)"}}>Privacy Policy</Link> *</> },
-                  ].map(item => (
+                  {([
+                    { k: "agreeAge" as keyof FormState, text: "I confirm I am at least 18 years of age *" },
+                    { k: "agreeTerms" as keyof FormState, text: (<>I agree to the <Link href="/terms" className="underline" style={{color:"var(--brand)"}}>Terms of Service</Link> and <Link href="/privacy" className="underline" style={{color:"var(--brand)"}}>Privacy Policy</Link> *</>) },
+                  ]).map(item => (
                     <label key={item.k} className="flex items-start gap-3 cursor-pointer select-none">
-                      <div className={`velvet-checkbox mt-0.5 ${(form as Record<string,unknown>)[item.k] ? "checked" : ""}`}
-                        onClick={() => set(item.k, !(form as Record<string,unknown>)[item.k] as boolean)}>
-                        {(form as Record<string,unknown>)[item.k] && (
+                      <div
+                        className={`velvet-checkbox mt-0.5 ${form[item.k] ? "checked" : ""}`}
+                        onClick={() => set(item.k, !form[item.k])}
+                      >
+                        {form[item.k] && (
                           <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
                             <path d="M1 4l3 3 5-6" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
                           </svg>
