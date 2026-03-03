@@ -12,15 +12,18 @@ export default function AgeVerifyPage() {
 
   useEffect(() => {
     setMounted(true);
-    // if (typeof window !== "undefined" && localStorage.getItem("va_age") === "true") router.replace("/post-list");
-  }, [router]);
+  }, []);
 
   const enter = () => {
     setEntering(true);
-    if (typeof window !== "undefined") localStorage.setItem("va_age","true");
+    if (typeof window !== "undefined") localStorage.setItem("va_age", "true");
     setTimeout(() => router.push("/post-list"), 480);
   };
-  const leave = () => { setDeclined(true); setTimeout(() => { window.location.href = "https://www.google.com"; }, 1400); };
+
+  const leave = () => {
+    setDeclined(true);
+    setTimeout(() => { window.location.href = "https://www.google.com"; }, 1400);
+  };
 
   if (!mounted) return null;
 
@@ -33,14 +36,14 @@ export default function AgeVerifyPage() {
         <div className="w-8 h-8 rounded-xl flex items-center justify-center" style={{background:"linear-gradient(135deg,#ff1f4e,#c4002f)",boxShadow:"0 4px 16px rgba(255,31,78,0.42)"}}>
           <span className="text-white font-display font-bold text-sm">V</span>
         </div>
-        <span className="font-ui font-bold text-xl font-semibold tracking-wide" style={{color:"var(--tx1)"}}>VelvetAds</span>
+        <span className="font-ui font-bold text-xl tracking-wide" style={{color:"var(--tx1)"}}>VelvetAds</span>
         <span className="font-mono text-[8px] px-2 py-0.5 rounded glass-gold" style={{color:"var(--gold)"}}>PREMIUM</span>
       </div>
 
       {declined ? (
         <p className="font-display text-2xl anim-fade" style={{color:"var(--tx2)"}}>Redirecting you away...</p>
       ) : (
-        <div className={`w-full max-w-[420px] transition-all duration-500 ${entering?"opacity-0 scale-95":"opacity-100 scale-100"}`}>
+        <div className={`w-full max-w-[420px] transition-all duration-500 ${entering ? "opacity-0 scale-95" : "opacity-100 scale-100"}`}>
           <div className="glass-strong rounded-2xl overflow-hidden" style={{boxShadow:"0 40px 100px rgba(0,0,0,0.75),inset 0 1px 0 rgba(255,255,255,0.08)"}}>
             <div className="h-0.5" style={{background:"linear-gradient(90deg,transparent,var(--brand) 35%,var(--gold) 70%,transparent)"}} />
             <div className="p-8 sm:p-10">
@@ -53,7 +56,7 @@ export default function AgeVerifyPage() {
                   </div>
                 </div>
               </div>
-              <h1 className="font-ui font-bold text-3xl sm:text-4xl font-semibold text-center mb-1 tracking-wide" style={{color:"var(--tx1)",lineHeight:1.2}}>Age Verification</h1>
+              <h1 className="font-ui font-bold text-3xl sm:text-4xl text-center mb-1 tracking-wide" style={{color:"var(--tx1)",lineHeight:1.2}}>Age Verification</h1>
               <p className="font-display text-lg italic text-center mb-6 text-gradient-crimson">Required to Enter</p>
               <p className="text-center font-ui text-sm leading-relaxed mb-7" style={{color:"var(--tx2)"}}>
                 VelvetAds contains adult content for individuals aged <span style={{color:"var(--brand)"}}>18+</span> only.

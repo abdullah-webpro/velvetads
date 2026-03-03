@@ -1,9 +1,9 @@
 "use client";
-import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import MobileBar from "@/components/layout/MobileBar";
-import Link from "next/link";
+import Navbar from "@/components/layout/Navbar";
 import { MOCK_ADS } from "@/lib/ads-data";
+import Link from "next/link";
 
 const STATS = [
   { label: "Active Listings", value: "3", delta: "+1", icon: "◈" },
@@ -42,7 +42,7 @@ export default function DashboardPage() {
         {/* Stats */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           {STATS.map((s, i) => (
-            <div key={s.label} className="rounded-xl p-5 anim-up" className="glass-strong anim-up" style={{ animationDelay: `${i * 0.05}s`, opacity: 0 }}>
+            <div key={s.label} className="glass-strong rounded-xl p-5 anim-up" style={{ animationDelay: `${i * 0.05}s`, opacity: 0 }}>
               <div className="flex items-center justify-between mb-4">
                 <span className="font-display text-xl" style={{ color: "var(--tx3)" }}>{s.icon}</span>
                 <span className="font-mono text-[9px] px-2 py-0.5 rounded" style={{ background: "rgba(34,197,94,0.1)", border: "1px solid rgba(34,197,94,0.2)", color: "#22c55e" }}>{s.delta}</span>
