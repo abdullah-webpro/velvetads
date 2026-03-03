@@ -56,7 +56,7 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* My Ads */}
           <div className="lg:col-span-2">
-            <div className="rounded-xl overflow-hidden" className="glass-strong">
+            <div className="glass-strong rounded-xl overflow-hidden">
               <div className="flex items-center justify-between px-5 py-4" style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
                 <span className="font-display text-lg font-semibold" style={{ color: "var(--tx1)" }}>My Listings</span>
                 <Link href="/post-ad" className="text-xs font-mono tracking-wide transition-colors" style={{ color: "var(--brand)" }}>+ ADD NEW</Link>
@@ -86,7 +86,7 @@ export default function DashboardPage() {
             </div>
 
             {/* Recent activity */}
-            <div className="rounded-xl overflow-hidden mt-4" className="glass-strong">
+            <div className="glass-strong rounded-xl overflow-hidden mt-4">
               <div className="px-5 py-4" style={{ borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
                 <span className="font-display text-lg font-semibold" style={{ color: "var(--tx1)" }}>Recent Activity</span>
               </div>
@@ -115,7 +115,7 @@ export default function DashboardPage() {
           {/* Right column */}
           <div className="space-y-4">
             {/* Profile card */}
-            <div className="rounded-xl p-6 text-center" className="glass-strong">
+            <div className="glass-strong rounded-xl p-6 text-center">
               <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-3"
                 style={{ background: "linear-gradient(135deg, #ff1f4e, #c4002f)", boxShadow: "0 8px 24px rgba(255,31,78,0.3)" }}>
                 <span className="font-display text-2xl font-bold text-white">S</span>
@@ -147,7 +147,7 @@ export default function DashboardPage() {
             </div>
 
             {/* Quick links */}
-            <div className="rounded-xl overflow-hidden" className="glass-strong">
+            <div className="glass-strong rounded-xl overflow-hidden">
               {[
                 { label: "Messages", icon: "💬", href: "/messages" },
                 { label: "Saved Listings", icon: "🔖", href: "/saved" },
